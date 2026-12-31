@@ -1,5 +1,5 @@
-/* Service Worker - نظام محاسبة الصمون والمخابز v6.1 Pro */
-const CACHE_NAME = "bakery-accounting-pro-v6-1";
+/* Service Worker - نظام محاسبة الصمون والمخابز v7.0 Pro */
+const CACHE_NAME = "bakery-accounting-pro-v7-0";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,9 @@ const PRECACHE_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then((cache) => Promise.allSettled(
+        PRECACHE_ASSETS.map((url) => cache.add(new Request(url, { cache: "reload" })))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -31,10 +33,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML pages so GitHub updates apply when online, instant cache fallback offline
+  // Network-first (no-store) for HTML pages so updates apply instantly when online; cache fallback offline
   if (event.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: "no-store" })
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();

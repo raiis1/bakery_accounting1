@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
-<title>نظام محاسبة الصمون والمخابز — v6.1 Pro</title>
+<title>نظام محاسبة الصمون والمخابز — v7.0 Pro</title>
 <style>
 :root{
   --primary:#c85233;
@@ -50,8 +50,7 @@ body.dark{
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden;overscroll-behavior-y:contain;}
-.topbar,.bottom-nav,.btn,.nav-btn,.icon-btn{-webkit-user-select:none;user-select:none;}
-.topbar{padding-top:calc(10px + env(safe-area-inset-top,0px));}
+.topbar,.bottom-nav,.btn,.nav-btn,.icon-btn,.pill,.subtab,.qbtn{-webkit-user-select:none;user-select:none;touch-action:manipulation;}
 .brand-ico img{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block;}
 
 /* Professional Floating PWA Install Banner */
@@ -70,7 +69,7 @@ html,body{margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Taho
 body{padding-bottom:82px;}
 
 /* Header */
-.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,0.15);}
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,0.15);}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;}
 .brand-ico{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
 .brand-txt{min-width:0;}
@@ -271,7 +270,7 @@ body.dark .inv-paper-wrap{background:#292522;}
 <!-- Topbar -->
 <header class="topbar">
   <div class="brand">
-    <div class="brand-ico"><img src="./icon-192.png" alt="icon" onerror="this.remove();this.parentNode.textContent='🥖';"></div>
+    <div class="brand-ico"><img src="./icon-192.png" alt="icon" onerror="var p=this.parentNode;if(p){p.textContent='🥖';}"></div>
     <div class="brand-txt">
       <div class="brand-name" id="hdrBakeryName">المخبز التركي</div>
       <div class="brand-clock" id="baghdadClock">--:--:--</div>
@@ -391,17 +390,17 @@ body.dark .inv-paper-wrap{background:#292522;}
         </div>
         <div class="form-group">
           <label>اسم الزبون / المطعم</label>
-          <input type="text" id="invCustName" placeholder="مثلاً: مطعم السراي" oninput="renderInvoicePreview()">
+          <input type="text" id="invCustName" placeholder="مثلاً: مطعم السراي" oninput="renderInvoicePreviewDebounced()">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label>هاتف الزبون</label>
-          <input type="tel" id="invCustPhone" placeholder="077..." oninput="renderInvoicePreview()">
+          <input type="tel" id="invCustPhone" placeholder="077..." oninput="renderInvoicePreviewDebounced()">
         </div>
         <div class="form-group">
           <label>عنوان الزبون</label>
-          <input type="text" id="invCustAddr" placeholder="المنطقة / الشارع" oninput="renderInvoicePreview()">
+          <input type="text" id="invCustAddr" placeholder="المنطقة / الشارع" oninput="renderInvoicePreviewDebounced()">
         </div>
       </div>
       <div class="form-row-3">
@@ -423,7 +422,7 @@ body.dark .inv-paper-wrap{background:#292522;}
         </div>
         <div class="form-group">
           <label>تاريخ الاستحقاق</label>
-          <input type="date" id="invDueDate" oninput="renderInvoicePreview()">
+          <input type="date" id="invDueDate" oninput="renderInvoicePreviewDebounced()">
         </div>
       </div>
     </div>
@@ -476,20 +475,20 @@ body.dark .inv-paper-wrap{background:#292522;}
       <div class="form-row-3">
         <div class="form-group">
           <label>أجور التوصيل</label>
-          <input type="text" inputmode="numeric" id="invDelivery" placeholder="0" oninput="formatMoneyInput(this);renderInvoicePreview()">
+          <input type="text" inputmode="numeric" id="invDelivery" placeholder="0" oninput="formatMoneyInput(this);renderInvoicePreviewDebounced()">
         </div>
         <div class="form-group">
           <label>خصم (د.ع)</label>
-          <input type="text" inputmode="numeric" id="invDiscount" placeholder="0" oninput="formatMoneyInput(this);renderInvoicePreview()">
+          <input type="text" inputmode="numeric" id="invDiscount" placeholder="0" oninput="formatMoneyInput(this);renderInvoicePreviewDebounced()">
         </div>
         <div class="form-group">
           <label>الضريبة (اختياري)</label>
-          <input type="text" inputmode="numeric" id="invTax" placeholder="0" oninput="formatMoneyInput(this);renderInvoicePreview()">
+          <input type="text" inputmode="numeric" id="invTax" placeholder="0" oninput="formatMoneyInput(this);renderInvoicePreviewDebounced()">
         </div>
       </div>
       <div class="form-group">
         <label>ملاحظات الوصل</label>
-        <input type="text" id="invNotes" placeholder="مثلاً: توصيل صباحي الساعة 6" oninput="renderInvoicePreview()">
+        <input type="text" id="invNotes" placeholder="مثلاً: توصيل صباحي الساعة 6" oninput="renderInvoicePreviewDebounced()">
       </div>
 
       <!-- Cashier Change & Partial Payment Calculator -->
@@ -542,59 +541,59 @@ body.dark .inv-paper-wrap{background:#292522;}
       <div class="form-row">
         <div class="form-group">
           <label>عنوان الفاتورة الكبير</label>
-          <input type="text" id="cfgInvTitle" oninput="saveInvDesign()">
+          <input type="text" id="cfgInvTitle" oninput="saveInvDesignDebounced()">
         </div>
         <div class="form-group">
           <label>اللون الرئيسي للفاتورة</label>
-          <input type="color" id="cfgInvColor" style="height:42px;padding:3px;" oninput="saveInvDesign()">
+          <input type="color" id="cfgInvColor" style="height:42px;padding:3px;" oninput="saveInvDesignDebounced()">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label>اسم المخبز / الوصل</label>
-          <input type="text" id="cfgInvBakeryName" oninput="saveInvDesign()">
+          <input type="text" id="cfgInvBakeryName" oninput="saveInvDesignDebounced()">
         </div>
         <div class="form-group">
           <label>هاتف المخبز</label>
-          <input type="text" id="cfgInvPhone" oninput="saveInvDesign()">
+          <input type="text" id="cfgInvPhone" oninput="saveInvDesignDebounced()">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label>عنوان المخبز</label>
-          <input type="text" id="cfgInvAddr" oninput="saveInvDesign()">
+          <input type="text" id="cfgInvAddr" oninput="saveInvDesignDebounced()">
         </div>
         <div class="form-group">
           <label>إيميل / تواصل إضافي (اختياري)</label>
-          <input type="text" id="cfgInvEmail" oninput="saveInvDesign()">
+          <input type="text" id="cfgInvEmail" oninput="saveInvDesignDebounced()">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label>اسم المدير / المسؤول</label>
-          <input type="text" id="cfgInvManager" oninput="saveInvDesign()">
+          <input type="text" id="cfgInvManager" oninput="saveInvDesignDebounced()">
         </div>
         <div class="form-group">
           <label>الصفة الوظيفية</label>
-          <input type="text" id="cfgInvManagerRole" oninput="saveInvDesign()">
+          <input type="text" id="cfgInvManagerRole" oninput="saveInvDesignDebounced()">
         </div>
       </div>
 
       <div class="divider"></div>
       <div style="font-weight:800;margin-bottom:6px;">أسماء أعمدة الجدول الأربعة</div>
       <div class="form-row">
-        <div class="form-group"><label>عمود 1</label><input type="text" id="cfgCol1" oninput="saveInvDesign()"></div>
-        <div class="form-group"><label>عمود 2</label><input type="text" id="cfgCol2" oninput="saveInvDesign()"></div>
+        <div class="form-group"><label>عمود 1</label><input type="text" id="cfgCol1" oninput="saveInvDesignDebounced()"></div>
+        <div class="form-group"><label>عمود 2</label><input type="text" id="cfgCol2" oninput="saveInvDesignDebounced()"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>عمود 3</label><input type="text" id="cfgCol3" oninput="saveInvDesign()"></div>
-        <div class="form-group"><label>عمود 4</label><input type="text" id="cfgCol4" oninput="saveInvDesign()"></div>
+        <div class="form-group"><label>عمود 3</label><input type="text" id="cfgCol3" oninput="saveInvDesignDebounced()"></div>
+        <div class="form-group"><label>عمود 4</label><input type="text" id="cfgCol4" oninput="saveInvDesignDebounced()"></div>
       </div>
 
       <div class="divider"></div>
       <div class="form-group">
         <label>الشروط والأحكام (كل سطر نقطة جديدة)</label>
-        <textarea id="cfgInvTerms" rows="4" oninput="saveInvDesign()"></textarea>
+        <textarea id="cfgInvTerms" rows="4" oninput="saveInvDesignDebounced()"></textarea>
       </div>
 
       <div class="toggle-row">
@@ -642,7 +641,7 @@ body.dark .inv-paper-wrap{background:#292522;}
   <div id="invSub-list" style="display:none;">
     <div class="card">
       <div class="card-title"><span>📋 سجل الفواتير المحفوظة</span></div>
-      <input type="text" id="invSearchInput" placeholder="🔍 ابحث باسم الزبون أو المادة أو التاريخ..." oninput="renderInvoicesList()" style="margin-bottom:10px;">
+      <input type="text" id="invSearchInput" placeholder="🔍 ابحث باسم الزبون أو المادة أو التاريخ..." oninput="renderInvoicesListDebounced()" style="margin-bottom:10px;">
       <div id="savedInvoicesList"></div>
     </div>
   </div>
@@ -1131,7 +1130,7 @@ body.dark .inv-paper-wrap{background:#292522;}
 
   <div class="card">
     <div class="card-title"><span>👥 دليل الزبائن والمطاعم</span></div>
-    <input type="text" id="custSearch" placeholder="🔍 ابحث بالاسم أو الرقم..." oninput="renderCustomers()" style="margin-bottom:8px;">
+    <input type="text" id="custSearch" placeholder="🔍 ابحث بالاسم أو الرقم..." oninput="renderCustomersDebounced()" style="margin-bottom:8px;">
     <div class="pills" style="margin-bottom:10px;">
       <button class="pill active" onclick="setCustFilter('all',this)">الكل</button>
       <button class="pill" onclick="setCustFilter('debt',this)">🔴 عليهم ديون</button>
@@ -1224,17 +1223,17 @@ body.dark .inv-paper-wrap{background:#292522;}
         </div>
         <div class="form-group">
           <label>كود الباركود (أرقام أو أحرف إنجليزية)</label>
-          <input type="text" id="barCodeVal" value="777001" oninput="renderBarcodePreview()">
+          <input type="text" id="barCodeVal" value="777001" oninput="renderBarcodePreviewDebounced()">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label>اسم المادة على الملصق</label>
-          <input type="text" id="barTitle" value="صمون بريوش" oninput="renderBarcodePreview()">
+          <input type="text" id="barTitle" value="صمون بريوش" oninput="renderBarcodePreviewDebounced()">
         </div>
         <div class="form-group">
           <label>السعر على الملصق</label>
-          <input type="text" id="barPrice" value="1,000 د.ع" oninput="renderBarcodePreview()">
+          <input type="text" id="barPrice" value="1,000 د.ع" oninput="renderBarcodePreviewDebounced()">
         </div>
       </div>
       <div style="background:#fff;color:#000;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;margin:10px 0;">
@@ -1274,6 +1273,12 @@ body.dark .inv-paper-wrap{background:#292522;}
       </div>
     </div>
 
+    <div class="card">
+      <div class="card-title"><span>⚡ تسريع وتحديث التطبيق (مسح الكاش)</span></div>
+      <p class="small-note" style="margin-top:0;">يمسح ملفات الكاش القديمة فقط ويجلب أحدث إصدار بدون حذف أي فواتير أو بيانات محفوظة.</p>
+      <button class="btn btn-soft btn-sm" onclick="refreshAppCache()">🔄 تحديث ومسح الكاش بأمان</button>
+    </div>
+
     <div class="card" style="border-color:rgba(220,38,38,0.35);">
       <div class="card-title"><span style="color:var(--red);">⚠️ تصفير البرنامج بالكامل</span></div>
       <p class="small-note" style="margin-top:0;">يحذف جميع البيانات (الأصناف، المخزن، الفواتير، الزبائن، الأرشيف) ويعيد البرنامج جديداً تماماً من الصفر.</p>
@@ -1291,7 +1296,7 @@ body.dark .inv-paper-wrap{background:#292522;}
 
 <!-- Professional Floating PWA Install Banner -->
 <div class="pwa-banner" id="pwaBanner" role="region" aria-label="تثبيت التطبيق">
-  <div class="pwa-b-ico"><img src="./icon-192.png" alt="app" onerror="this.remove();this.parentNode.textContent='🥖';"></div>
+  <div class="pwa-b-ico"><img src="./icon-192.png" alt="app" onerror="var p=this.parentNode;if(p){p.textContent='🥖';}"></div>
   <div class="pwa-b-info">
     <div class="pwa-b-title">تثبيت تطبيق محاسبة الصمون</div>
     <div class="pwa-b-sub">أيقونة مستقلة • شاشة كاملة • يعمل بدون إنترنت</div>
@@ -1316,7 +1321,7 @@ body.dark .inv-paper-wrap{background:#292522;}
 </nav>
 
 <!-- Reusable Modal -->
-<div class="modal-bg" id="appModal">
+<div class="modal-bg" id="appModal" onclick="if(event.target===this)closeModal()">
   <div class="modal-box">
     <div class="modal-hd">
       <h3 id="modalTitle">عنوان</h3>
@@ -1342,17 +1347,22 @@ window.onerror = function(msg, src, line){
 /* ==================== CONSTANTS & DEFAULT STATE ==================== */
 var STORAGE_KEY = "bakery_accounting_pro_v6";
 
+var _baghdadFmt = null;
+try {
+  _baghdadFmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Baghdad",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hour12: false
+  });
+} catch(e) { _baghdadFmt = null; }
+
 function getBaghdadParts(d){
   d = d || new Date();
   try {
-    var fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Baghdad",
-      year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", second: "2-digit",
-      hour12: false
-    });
+    if(!_baghdadFmt) throw new Error("no intl");
     var parts = {};
-    fmt.formatToParts(d).forEach(function(p){ parts[p.type] = p.value; });
+    _baghdadFmt.formatToParts(d).forEach(function(p){ parts[p.type] = p.value; });
     var h = parts.hour === "24" ? "00" : parts.hour;
     return {
       isoDate: parts.year + "-" + parts.month + "-" + parts.day,
@@ -1490,7 +1500,54 @@ function toast(msg){
   window._toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
 }
 
+/* ==================== PERFORMANCE & IMAGE HELPERS ==================== */
+function debounce(fn, wait){
+  var timer = null;
+  return function(){
+    var ctx = this, args = arguments;
+    clearTimeout(timer);
+    timer = setTimeout(function(){ fn.apply(ctx, args); }, wait);
+  };
+}
+
+function compressImageFile(file, maxSide, cb){
+  var r = new FileReader();
+  r.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var w = img.width, h = img.height;
+      if(w > maxSide || h > maxSide){
+        var ratio = Math.min(maxSide / w, maxSide / h);
+        w = Math.max(1, Math.round(w * ratio));
+        h = Math.max(1, Math.round(h * ratio));
+      }
+      var cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      var ctx = cv.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      try { cb(cv.toDataURL("image/png")); }
+      catch(err){ cb(e.target.result); }
+    };
+    img.onerror = function(){ cb(e.target.result); };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
 /* ==================== SELF-HEALING STORAGE ==================== */
+var _saveTimer = null;
+var _saveDirty = false;
+function flushSaveState(){
+  if(_saveTimer){ clearTimeout(_saveTimer); _saveTimer = null; }
+  if(!_saveDirty) return;
+  _saveDirty = false;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch(e) {
+    toast("⚠️ مساحة التخزين ممتلئة — يرجى أخذ نسخة احتياطية");
+  }
+}
+
 function loadState(){
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
@@ -1510,13 +1567,19 @@ function loadState(){
   }
 }
 
-function saveState(){
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch(e) {
-    toast("⚠️ مساحة التخزين ممتلئة — يرجى أخذ نسخة احتياطية");
+function saveState(immediate){
+  _saveDirty = true;
+  if(immediate){
+    flushSaveState();
+    return;
   }
+  clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(flushSaveState, 220);
 }
+window.addEventListener("pagehide", flushSaveState);
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden") flushSaveState();
+});
 
 /* ==================== ARABIC TAFQEET (التفقيط) ==================== */
 function tafqeetIQD(n){
@@ -2303,7 +2366,7 @@ function renderInvoicesList(){
     box.innerHTML = '<div class="empty-state">لا توجد فواتير محفوظة بعد.</div>';
     return;
   }
-  box.innerHTML = list.map(function(inv){
+  var capped = list.slice(0, 80); box.innerHTML = capped.map(function(inv){
     var itemsTxt = inv.lines.map(function(l){ return esc(l.name) + " (" + fmt(l.qty) + ")"; }).join("، ");
     var statusBadge = inv.remaining > 0 ? '<span class="badge badge-red">متبقي دين: ' + fmtIQD(inv.remaining) + '</span>' : '<span class="badge badge-green">مدفوعة</span>';
     return '<div class="list-item">' +
@@ -2808,27 +2871,23 @@ function setPresetLogo(t){
 function uploadLogoFile(inp){
   var f = inp.files && inp.files[0];
   if(!f) return;
-  var r = new FileReader();
-  r.onload = function(e){
-    state.invDesign.customLogo = e.target.result;
-    saveState();
+  compressImageFile(f, 240, function(dataUrl){
+    state.invDesign.customLogo = dataUrl;
+    saveState(true);
     renderInvoicePreview();
-    toast("تم رفع الشعار بنجاح ✅");
-  };
-  r.readAsDataURL(f);
+    toast("تم رفع وضغط الشعار بنجاح ✅");
+  });
 }
 
 function uploadSigFile(inp){
   var f = inp.files && inp.files[0];
   if(!f) return;
-  var r = new FileReader();
-  r.onload = function(e){
-    state.invDesign.signature = e.target.result;
-    saveState();
+  compressImageFile(f, 280, function(dataUrl){
+    state.invDesign.signature = dataUrl;
+    saveState(true);
     renderInvoicePreview();
-    toast("تم حفظ صورة الختم/التوقيع ✅");
-  };
-  r.readAsDataURL(f);
+    toast("تم حفظ وضغط صورة الختم/التوقيع ✅");
+  });
 }
 
 var sigDrawing = false;
@@ -4004,8 +4063,10 @@ function exportBackupJSON(){
   var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   var a = document.createElement("a");
   a.download = "bakery_backup_" + getBaghdadParts().isoDate + ".json";
-  a.href = URL.createObjectURL(blob);
+  var u = URL.createObjectURL(blob);
+  a.href = u;
   a.click();
+  setTimeout(function(){ URL.revokeObjectURL(u); }, 2000);
   toast("تم تنزيل النسخة الاحتياطية ✅");
 }
 
@@ -4041,8 +4102,10 @@ function exportExcelCSV(){
   var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   var a = document.createElement("a");
   a.download = "bakery_invoices_" + getBaghdadParts().isoDate + ".csv";
-  a.href = URL.createObjectURL(blob);
+  var u = URL.createObjectURL(blob);
+  a.href = u;
   a.click();
+  setTimeout(function(){ URL.revokeObjectURL(u); }, 2000);
   toast("تم تصدير الفواتير لملف إكسل (CSV) 📊");
 }
 
@@ -4106,7 +4169,9 @@ function setupPWA(){
   // Register real Service Worker for native WebAPK install & 100% offline launch
   if("serviceWorker" in navigator){
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("./sw.js").catch(function(err){
+      navigator.serviceWorker.register("./sw.js").then(function(reg){
+        if(reg && reg.update) reg.update();
+      }).catch(function(err){
         console.warn("SW register skipped:", err);
       });
     });
@@ -4145,12 +4210,12 @@ function showInstallGuideModal(){
   if(isStandaloneApp()){
     html = '<div style="text-align:center;padding:12px 0;"><div style="font-size:44px;">✅</div><h4 style="margin:8px 0;">التطبيق مثبّت بالفعل!</h4><p class="small-note">أنت تستخدم النسخة المثبّتة المستقلة الآن ويعمل التطبيق بالكامل بدون إنترنت.</p></div>';
   } else if(isIOSDevice()){
-    html = '<div style="text-align:center;margin-bottom:12px;"><img src="./icon-192.png" style="width:68px;height:68px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.18);" onerror="this.style.display='none'"></div>' +
+    html = '<div style="text-align:center;margin-bottom:12px;"><img src="./icon-192.png" style="width:68px;height:68px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.18);" onerror="this.remove()"></div>' +
       '<div class="pwa-step"><div class="pwa-step-num">1</div><div>افتح الرابط في متصفح <b>Safari</b> واضغط زر المشاركة <b>⬆️</b> أسفل الشاشة.</div></div>' +
       '<div class="pwa-step"><div class="pwa-step-num">2</div><div>مرّر للأسفل واختر <b>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</b>.</div></div>' +
       '<div class="pwa-step"><div class="pwa-step-num">3</div><div>اضغط <b>إضافة (Add)</b> بالأعلى وستظهر أيقونة التطبيق مباشرة على شاشتك.</div></div>';
   } else {
-    html = '<div style="text-align:center;margin-bottom:12px;"><img src="./icon-192.png" style="width:68px;height:68px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.18);" onerror="this.style.display='none'"></div>' +
+    html = '<div style="text-align:center;margin-bottom:12px;"><img src="./icon-192.png" style="width:68px;height:68px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.18);" onerror="this.remove()"></div>' +
       '<div class="pwa-step"><div class="pwa-step-num">1</div><div>افتح الرابط بمتصفح <b>Google Chrome</b> واضغط النقاط الثلاث <b>(⋮)</b> أعلى الزاوية.</div></div>' +
       '<div class="pwa-step"><div class="pwa-step-num">2</div><div>اختر <b>تثبيت التطبيق (Install app)</b> أو <b>الإضافة إلى الشاشة الرئيسية</b>.</div></div>' +
       '<div class="pwa-step"><div class="pwa-step-num">3</div><div>اضغط <b>تثبيت (Install)</b> وسيتم تثبيته كتطبيق أندرويد مستقل بأيقونة احترافية وشاشة كاملة بدون إنترنت.</div></div>';
@@ -4177,6 +4242,33 @@ function installPWA(){
     showInstallGuideModal();
   }
 }
+
+function refreshAppCache(){
+  flushSaveState();
+  var tasks = [];
+  if("caches" in window){
+    tasks.push(caches.keys().then(function(keys){
+      return Promise.all(keys.map(function(k){ return caches.delete(k); }));
+    }));
+  }
+  if("serviceWorker" in navigator){
+    tasks.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+      return Promise.all(regs.map(function(r){ return r.unregister(); }));
+    }));
+  }
+  Promise.all(tasks).then(function(){
+    toast("تم مسح الكاش القديم — جاري إعادة التحميل...");
+    setTimeout(function(){ window.location.reload(); }, 450);
+  }).catch(function(){
+    window.location.reload();
+  });
+}
+
+var renderInvoicePreviewDebounced = debounce(renderInvoicePreview, 80);
+var saveInvDesignDebounced = debounce(saveInvDesign, 160);
+var renderInvoicesListDebounced = debounce(renderInvoicesList, 120);
+var renderCustomersDebounced = debounce(renderCustomers, 120);
+var renderBarcodePreviewDebounced = debounce(renderBarcodePreview, 120);
 
 /* ==================== EXPOSE ALL HANDLERS TO WINDOW ==================== */
 window.unlockApp = unlockApp;
@@ -4206,6 +4298,11 @@ window.addInvoiceLine = addInvoiceLine;
 window.removeInvoiceLine = removeInvoiceLine;
 window.editInvoiceLineQty = editInvoiceLineQty;
 window.renderInvoicePreview = renderInvoicePreview;
+window.renderInvoicePreviewDebounced = renderInvoicePreviewDebounced;
+window.saveInvDesignDebounced = saveInvDesignDebounced;
+window.renderInvoicesListDebounced = renderInvoicesListDebounced;
+window.renderCustomersDebounced = renderCustomersDebounced;
+window.renderBarcodePreviewDebounced = renderBarcodePreviewDebounced;
 window.formatMoneyInput = formatMoneyInput;
 window.addNumVal = addNumVal;
 window.addMoneyVal = addMoneyVal;
@@ -4287,6 +4384,7 @@ window.exportBackupJSON = exportBackupJSON;
 window.importBackupJSON = importBackupJSON;
 window.exportExcelCSV = exportExcelCSV;
 window.factoryResetApp = factoryResetApp;
+window.refreshAppCache = refreshAppCache;
 
 /* ==================== INITIALIZATION ==================== */
 function startClock(){
@@ -4295,7 +4393,7 @@ function startClock(){
     if(el) el.textContent = "بغداد " + getBaghdadParts().display;
   }
   tick();
-  setInterval(tick, 1000);
+  setInterval(tick, 15000);
 }
 
 function init(){
