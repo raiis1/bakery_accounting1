@@ -1,5 +1,5 @@
-/* Service Worker - نظام محاسبة الصمون والمخابز v7.0 Pro */
-const CACHE_NAME = "bakery-accounting-pro-v7-0";
+/* Service Worker - نظام محاسبة الصمون والمخابز v8.0 Pro */
+const CACHE_NAME = "bakery-accounting-pro-v8-0";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
