@@ -2,11 +2,18 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#c85233">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>نظام محاسبة الصمون والمخابز — v6 Pro</title>
+<meta name="apple-mobile-web-app-title" content="محاسبة الصمون">
+<meta name="application-name" content="محاسبة الصمون">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+<title>نظام محاسبة الصمون والمخابز — v6.1 Pro</title>
 <style>
 :root{
   --primary:#c85233;
@@ -42,7 +49,24 @@ body.dark{
   --shadow:0 2px 12px rgba(0,0,0,0.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden;}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden;overscroll-behavior-y:contain;}
+.topbar,.bottom-nav,.btn,.nav-btn,.icon-btn{-webkit-user-select:none;user-select:none;}
+.topbar{padding-top:calc(10px + env(safe-area-inset-top,0px));}
+.brand-ico img{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block;}
+
+/* Professional Floating PWA Install Banner */
+.pwa-banner{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:160;max-width:520px;margin:0 auto;background:var(--card);border:1.5px solid rgba(200,82,51,0.35);border-radius:16px;padding:11px 12px;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(31,27,24,0.22);animation:pwaSlideUp .32s cubic-bezier(.22,.84,.36,1);}
+.pwa-banner.show{display:flex;}
+@keyframes pwaSlideUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.pwa-b-ico{width:46px;height:46px;border-radius:12px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,#d45a38,#8f2e17);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 8px rgba(200,82,51,0.3);}
+.pwa-b-ico img{width:100%;height:100%;object-fit:cover;display:block;}
+.pwa-b-info{flex:1;min-width:0;}
+.pwa-b-title{font-weight:900;font-size:13.5px;color:var(--text);line-height:1.25;}
+.pwa-b-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.pwa-b-act{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.pwa-b-close{border:none;background:var(--bg);color:var(--muted);width:28px;height:28px;border-radius:8px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.pwa-step{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--border);margin-bottom:8px;font-size:13px;}
+.pwa-step-num{width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
 body{padding-bottom:82px;}
 
 /* Header */
@@ -247,14 +271,14 @@ body.dark .inv-paper-wrap{background:#292522;}
 <!-- Topbar -->
 <header class="topbar">
   <div class="brand">
-    <div class="brand-ico">🥖</div>
+    <div class="brand-ico"><img src="./icon-192.png" alt="icon" onerror="this.remove();this.parentNode.textContent='🥖';"></div>
     <div class="brand-txt">
       <div class="brand-name" id="hdrBakeryName">المخبز التركي</div>
       <div class="brand-clock" id="baghdadClock">--:--:--</div>
     </div>
   </div>
   <div class="top-actions">
-    <button class="icon-btn" id="installPwaBtn" style="display:none;" onclick="installPWA()">📲 تثبيت</button>
+    <button class="icon-btn" id="installPwaBtn" onclick="installPWA()">📲 تثبيت</button>
     <button class="icon-btn" id="lockNowBtn" style="display:none;" onclick="lockNow()" title="قفل البرنامج">🔒</button>
     <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي/النهاري">🌙</button>
   </div>
@@ -1175,9 +1199,15 @@ body.dark .inv-paper-wrap{background:#292522;}
     </div>
 
     <div class="card">
-      <div class="card-title"><span>📲 تثبيت التطبيق على الأندرويد</span></div>
-      <p class="small-note" style="margin:0 0 8px;">يعمل التطبيق 100% بدون إنترنت بعد فتحه أول مرة. لتثبيته كأيقونة على شاشة الهاتف: اضغط زر التثبيت بالأعلى أو من قائمة كروم (⋮) اختر <b>الإضافة إلى الشاشة الرئيسية / تثبيت التطبيق</b>.</p>
-      <button class="btn btn-soft btn-sm" onclick="installPWA()">📲 تثبيت الآن</button>
+      <div class="card-title">
+        <span>📲 تثبيت التطبيق على الهاتف</span>
+        <span class="badge badge-primary" id="pwaStatusBadge">جاهز للتثبيت</span>
+      </div>
+      <p class="small-note" style="margin:0 0 10px;">يتثبت التطبيق بأيقونة احترافية مستقلة وشاشة كاملة بدون شريط المتصفح، ويعمل <b>100% بدون إنترنت</b> مع اختصارات سريعة عند الضغط المطوّل على الأيقونة.</p>
+      <div class="btn-group">
+        <button class="btn btn-primary btn-sm" id="settingsInstallBtn" onclick="installPWA()">📲 تثبيت التطبيق الآن</button>
+        <button class="btn btn-outline btn-sm" onclick="showInstallGuideModal()">❓ طريقة التثبيت</button>
+      </div>
     </div>
   </div>
 
@@ -1258,6 +1288,19 @@ body.dark .inv-paper-wrap{background:#292522;}
 </footer>
 
 </main>
+
+<!-- Professional Floating PWA Install Banner -->
+<div class="pwa-banner" id="pwaBanner" role="region" aria-label="تثبيت التطبيق">
+  <div class="pwa-b-ico"><img src="./icon-192.png" alt="app" onerror="this.remove();this.parentNode.textContent='🥖';"></div>
+  <div class="pwa-b-info">
+    <div class="pwa-b-title">تثبيت تطبيق محاسبة الصمون</div>
+    <div class="pwa-b-sub">أيقونة مستقلة • شاشة كاملة • يعمل بدون إنترنت</div>
+  </div>
+  <div class="pwa-b-act">
+    <button class="btn btn-primary btn-sm" onclick="installPWA()">📲 تثبيت</button>
+    <button class="pwa-b-close" onclick="dismissPwaBanner()" title="إخفاء">✕</button>
+  </div>
+</div>
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav">
@@ -4014,43 +4057,124 @@ function factoryResetApp(){
   toast("تم تصفير البرنامج بالكامل ✅");
 }
 
-/* ==================== PWA SETUP ==================== */
+/* ==================== PROFESSIONAL PWA ENGINE ==================== */
+function isStandaloneApp(){
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+         window.navigator.standalone === true ||
+         document.referrer.indexOf("android-app://") === 0;
+}
+
+function isIOSDevice(){
+  var ua = navigator.userAgent || "";
+  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function updatePwaUI(){
+  var installed = isStandaloneApp();
+  var topBtn = $("installPwaBtn");
+  var banner = $("pwaBanner");
+  var badge = $("pwaStatusBadge");
+  var setBtn = $("settingsInstallBtn");
+  if(installed){
+    if(topBtn) topBtn.style.display = "none";
+    if(banner) banner.classList.remove("show");
+    if(badge){ badge.textContent = "مثبّت ✅"; badge.className = "badge badge-green"; }
+    if(setBtn) setBtn.style.display = "none";
+  } else {
+    if(topBtn) topBtn.style.display = "inline-flex";
+    if(badge){
+      badge.textContent = deferredPWA ? "تثبيت فوري جاهز ⚡" : "جاهز للتثبيت";
+      badge.className = deferredPWA ? "badge badge-green" : "badge badge-primary";
+    }
+  }
+}
+
+function dismissPwaBanner(){
+  var banner = $("pwaBanner");
+  if(banner) banner.classList.remove("show");
+  try { sessionStorage.setItem("pwa_banner_dismissed", "1"); } catch(e) {}
+}
+
+function showPwaBannerIfEligible(){
+  if(isStandaloneApp()) return;
+  try { if(sessionStorage.getItem("pwa_banner_dismissed") === "1") return; } catch(e) {}
+  var banner = $("pwaBanner");
+  if(banner) banner.classList.add("show");
+}
+
 function setupPWA(){
-  try {
-    var iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#c85233"/><text x="96" y="122" font-size="96" text-anchor="middle">🥖</text></svg>';
-    var iconUrl = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(iconSvg)));
-    var manifest = {
-      name: state.settings.bakeryName || "نظام محاسبة الصمون",
-      short_name: "محاسبة الصمون",
-      start_url: "./",
-      display: "standalone",
-      background_color: "#f5f2ed",
-      theme_color: "#c85233",
-      dir: "rtl",
-      lang: "ar",
-      icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
-    };
-    var mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-    var link = document.createElement("link");
-    link.rel = "manifest";
-    link.href = URL.createObjectURL(mBlob);
-    document.head.appendChild(link);
-  } catch(e) {}
+  // Register real Service Worker for native WebAPK install & 100% offline launch
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(err){
+        console.warn("SW register skipped:", err);
+      });
+    });
+  }
+
+  updatePwaUI();
 
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault();
     deferredPWA = e;
-    var btn = $("installPwaBtn");
-    if(btn) btn.style.display = "inline-flex";
+    updatePwaUI();
+    showPwaBannerIfEligible();
   });
+
+  window.addEventListener("appinstalled", function(){
+    deferredPWA = null;
+    var topBtn = $("installPwaBtn");
+    var banner = $("pwaBanner");
+    if(topBtn) topBtn.style.display = "none";
+    if(banner) banner.classList.remove("show");
+    var badge = $("pwaStatusBadge");
+    if(badge){ badge.textContent = "مثبّت ✅"; badge.className = "badge badge-green"; }
+    toast("🎉 تم تثبيت التطبيق بنجاح على شاشة هاتفك!");
+  });
+
+  // On iOS or browsers that delay the prompt, show clean install bar after 2.5s
+  if(!isStandaloneApp()){
+    setTimeout(function(){
+      if(!isStandaloneApp()) showPwaBannerIfEligible();
+    }, 2500);
+  }
+}
+
+function showInstallGuideModal(){
+  var html = "";
+  if(isStandaloneApp()){
+    html = '<div style="text-align:center;padding:12px 0;"><div style="font-size:44px;">✅</div><h4 style="margin:8px 0;">التطبيق مثبّت بالفعل!</h4><p class="small-note">أنت تستخدم النسخة المثبّتة المستقلة الآن ويعمل التطبيق بالكامل بدون إنترنت.</p></div>';
+  } else if(isIOSDevice()){
+    html = '<div style="text-align:center;margin-bottom:12px;"><img src="./icon-192.png" style="width:68px;height:68px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.18);" onerror="this.style.display='none'"></div>' +
+      '<div class="pwa-step"><div class="pwa-step-num">1</div><div>افتح الرابط في متصفح <b>Safari</b> واضغط زر المشاركة <b>⬆️</b> أسفل الشاشة.</div></div>' +
+      '<div class="pwa-step"><div class="pwa-step-num">2</div><div>مرّر للأسفل واختر <b>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</b>.</div></div>' +
+      '<div class="pwa-step"><div class="pwa-step-num">3</div><div>اضغط <b>إضافة (Add)</b> بالأعلى وستظهر أيقونة التطبيق مباشرة على شاشتك.</div></div>';
+  } else {
+    html = '<div style="text-align:center;margin-bottom:12px;"><img src="./icon-192.png" style="width:68px;height:68px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.18);" onerror="this.style.display='none'"></div>' +
+      '<div class="pwa-step"><div class="pwa-step-num">1</div><div>افتح الرابط بمتصفح <b>Google Chrome</b> واضغط النقاط الثلاث <b>(⋮)</b> أعلى الزاوية.</div></div>' +
+      '<div class="pwa-step"><div class="pwa-step-num">2</div><div>اختر <b>تثبيت التطبيق (Install app)</b> أو <b>الإضافة إلى الشاشة الرئيسية</b>.</div></div>' +
+      '<div class="pwa-step"><div class="pwa-step-num">3</div><div>اضغط <b>تثبيت (Install)</b> وسيتم تثبيته كتطبيق أندرويد مستقل بأيقونة احترافية وشاشة كاملة بدون إنترنت.</div></div>';
+  }
+  openModal("📲 تثبيت التطبيق على الهاتف", html);
 }
 
 function installPWA(){
+  if(isStandaloneApp()){
+    toast("✅ التطبيق مثبّت بالفعل على جهازك!");
+    return;
+  }
   if(deferredPWA){
     deferredPWA.prompt();
-    deferredPWA.userChoice.then(function(){ deferredPWA = null; $("installPwaBtn").style.display = "none"; });
+    deferredPWA.userChoice.then(function(choice){
+      if(choice && choice.outcome === "accepted"){
+        toast("جاري تثبيت التطبيق على هاتفك... 📲");
+        dismissPwaBanner();
+      }
+      deferredPWA = null;
+      updatePwaUI();
+    });
   } else {
-    toast("للتثبيت: اضغط قائمة المتصفح (⋮) ← الإضافة إلى الشاشة الرئيسية");
+    showInstallGuideModal();
   }
 }
 
@@ -4059,6 +4183,8 @@ window.unlockApp = unlockApp;
 window.lockNow = lockNow;
 window.toggleTheme = toggleTheme;
 window.installPWA = installPWA;
+window.dismissPwaBanner = dismissPwaBanner;
+window.showInstallGuideModal = showInstallGuideModal;
 window.switchTab = switchTab;
 window.switchInvSub = switchInvSub;
 window.switchItemSub = switchItemSub;
@@ -4185,6 +4311,11 @@ function init(){
   renderDashboard();
   populateInvoiceDropdowns();
   renderInvoicePreview();
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var startTab = params.get("tab");
+    if(startTab && $("tab-" + startTab)) switchTab(startTab);
+  } catch(e) {}
 }
 
 if(document.readyState === "loading"){

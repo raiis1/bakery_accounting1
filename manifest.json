@@ -1,0 +1,90 @@
+{
+  "id": "./",
+  "name": "نظام محاسبة الصمون والمخابز",
+  "short_name": "محاسبة الصمون",
+  "description": "تطبيق محاسبة متكامل للأفران والمخابز يعمل بدون إنترنت: فواتير طولية، مخزن، إنتاج، أرباح، زبائن وطباعة حرارية.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#f5f2ed",
+  "theme_color": "#c85233",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "فاتورة جديدة",
+      "short_name": "فاتورة",
+      "description": "إنشاء وطباعة فاتورة جديدة فوراً",
+      "url": "./index.html?tab=invoice",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "جرد المخزن",
+      "short_name": "المخزن",
+      "description": "عرض جرد المواد الأولية والرصيد",
+      "url": "./index.html?tab=warehouse",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "تسجيل إنتاج",
+      "short_name": "الإنتاج",
+      "description": "تسجيل وجبة إنتاج صمون جديدة",
+      "url": "./index.html?tab=production",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
